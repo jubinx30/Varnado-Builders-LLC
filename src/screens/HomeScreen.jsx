@@ -122,7 +122,7 @@ export function HomeScreen({
         className="app-topbar"
         style={{
           background: '#1A2838',
-          height: 37,
+          height: 41,
           padding: '0 16px',
         }}
       >
