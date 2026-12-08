@@ -1,0 +1,454 @@
+:root {
+  --navy: #1e2d3e;
+  --navy-deep: #15212e;
+  --orange: #e8852e;
+  --orange-hover: #d6741f;
+  --orange-soft: #fdf3e7;
+  --backdrop: #f6f0e6;
+  --surface: #ffffff;
+  --surface-muted: #f4f5f7;
+  --bubble-in: #eef0f3;
+  --green: #2e9e5b;
+  --text-primary: #1a2430;
+  --text-secondary: #64707d;
+  --text-muted: #8d97a3;
+  --border: #e5e8ec;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--backdrop);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Studio Shell (Desktop showcase + Interactive Phone Frame) */
+.studio-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at top center, #fbf7f0 0%, #f4ecdf 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 36px;
+}
+
+.studio-topbar {
+  width: 100%;
+  max-width: 1360px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 45, 62, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(30, 45, 62, 0.05);
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.studio-brand-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.studio-brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.studio-brand-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.studio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  background: var(--surface-muted);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mode-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(30, 45, 62, 0.18);
+}
+
+.quick-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jump-pill {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-secondary);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.jump-pill:hover {
+  border-color: var(--orange);
+  color: var(--navy);
+}
+
+.jump-pill.active {
+  background: var(--orange-soft);
+  border-color: var(--orange);
+  color: var(--orange-hover);
+}
+
+/* Gallery of 4 screens */
+.gallery-grid {
+  width: 100%;
+  max-width: 1440px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: start;
+  justify-items: center;
+}
+
+@media (max-width: 1280px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(290px, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phone Frame */
+.phone-frame {
+  width: 375px;
+  max-width: 100%;
+  height: 780px;
+  background: #141920;
+  border-radius: 48px;
+  padding: 11px;
+  box-shadow:
+    0 24px 60px rgba(22, 31, 42, 0.22),
+    0 4px 14px rgba(22, 31, 42, 0.12),
+    inset 0 0 0 2px #36414f;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-grid .phone-frame {
+  width: 100%;
+  max-width: 340px;
+  height: 720px;
+  border-radius: 42px;
+  padding: 10px;
+}
+
+.phone-screen {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 38px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.gallery-grid .phone-screen {
+  border-radius: 34px;
+}
+
+.status-bar {
+  height: 38px;
+  padding: 10px 22px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+}
+
+.dynamic-island {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 86px;
+  height: 22px;
+  background: #0b0f14;
+  border-radius: 999px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-viewport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: var(--surface);
+}
+
+.app-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.home-indicator-wrap {
+  height: 18px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-indicator {
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: #1a2430;
+  opacity: 0.25;
+}
+
+/* Mobile native adaptation when user views on an actual phone */
+@media (max-width: 480px) {
+  .studio-shell {
+    padding: 0;
+    background: var(--surface);
+  }
+  .studio-topbar {
+    display: none;
+  }
+  .phone-frame.interactive-phone {
+    width: 100%;
+    height: 100svh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .phone-frame.interactive-phone .phone-screen {
+    border-radius: 0;
+  }
+  .phone-frame.interactive-phone .status-bar {
+    display: none;
+  }
+  .phone-frame.interactive-phone .home-indicator-wrap {
+    display: none;
+  }
+}
+
+/* Common App Header */
+.app-topbar {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 10px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.app-topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  flex: 1;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  height: 62px;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+.nav-item {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.nav-item.active {
+  color: var(--orange);
+}
+
+.nav-badge {
+  position: absolute;
+  top: 1px;
+  right: calc(50% - 16px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modal / Sheet inside phone */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 34, 0.52);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn 0.18s ease;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-height: 82%;
+  background: #ffffff;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  padding: 16px 18px 22px;
+  overflow-y: auto;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.22s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
