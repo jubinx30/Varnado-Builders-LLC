@@ -12,7 +12,7 @@ import { VarnadoBadge } from '../components/VarnadoLogo';
 
 export function ProfileScreen({ onBack, onStartProject, onOpenMessages }) {
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
       <div className="app-topbar">
         <button type="button" className="icon-btn" aria-label="Back" onClick={onBack}>
           <ChevronLeft size={22} strokeWidth={2.3} />

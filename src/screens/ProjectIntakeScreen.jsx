@@ -74,7 +74,7 @@ export function ProjectIntakeScreen({
   };
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
       {/* Navy Top Header */}
       <div className="app-topbar">
         <button type="button" className="icon-btn" aria-label="Back" onClick={handleBackClick}>

@@ -83,7 +83,7 @@ export function MessagesScreen({ onBack }) {
   };
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
       {/* Navy Top Header */}
       <div className="app-topbar">
         <button type="button" className="icon-btn" aria-label="Back" onClick={onBack}>

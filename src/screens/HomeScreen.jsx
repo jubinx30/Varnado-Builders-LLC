@@ -50,49 +50,54 @@ export function HomeScreen({
   const [showLocationInfo, setShowLocationInfo] = useState(false);
 
   return (
-    <div className="app-scroll" style={{ background: '#FFFFFF', position: 'relative' }}>
-      {/* Navy Hero + Header Block */}
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+      {/* Sticky Top Bar with Logo & Bell */}
       <div
         style={{
-          background: 'linear-gradient(180deg, #1A2838 0%, #1E2D3E 100%)',
-          position: 'relative',
-          paddingBottom: 24,
+          position: 'sticky',
+          top: 0,
+          zIndex: 25,
+          background: '#1A2838',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '6px 16px',
+          flexShrink: 0,
         }}
       >
-        {/* Top Bar with Logo & Bell */}
+        <div style={{ width: 32 }} />
+        <VarnadoLogo />
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label="Notifications"
+          onClick={() => setShowNotifications(true)}
+        >
+          <Bell size={20} strokeWidth={2} />
+          <span
+            style={{
+              position: 'absolute',
+              top: 6,
+              right: 6,
+              width: 7,
+              height: 7,
+              borderRadius: '50%',
+              background: '#E8852E',
+              border: '1.5px solid #1E2D3E',
+            }}
+          />
+        </button>
+      </div>
+
+      <div className="app-scroll" style={{ background: '#FFFFFF', position: 'relative' }}>
+        {/* Navy Hero Block */}
         <div
           style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            padding: '8px 16px 6px',
+            background: 'linear-gradient(180deg, #1A2838 0%, #1E2D3E 100%)',
             position: 'relative',
-            zIndex: 3,
+            paddingBottom: 24,
           }}
         >
-          <div style={{ width: 34 }} />
-          <VarnadoLogo />
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label="Notifications"
-            onClick={() => setShowNotifications(true)}
-          >
-            <Bell size={20} strokeWidth={2} />
-            <span
-              style={{
-                position: 'absolute',
-                top: 7,
-                right: 7,
-                width: 7,
-                height: 7,
-                borderRadius: '50%',
-                background: '#E8852E',
-                border: '1.5px solid #1E2D3E',
-              }}
-            />
-          </button>
-        </div>
 
         {/* Hero Visual + Headline + CTA */}
         <div
@@ -481,6 +486,7 @@ export function HomeScreen({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
